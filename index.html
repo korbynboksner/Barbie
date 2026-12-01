@@ -79,6 +79,27 @@
     @media (max-width:410px) { .shell { padding-top:29px; } .link { min-height:61px; } .avatar-wrap { width:112px; height:112px; } }
     @media (prefers-reduced-motion:reduce) { *, *::before, *::after { scroll-behavior:auto !important; transition:none !important; } }
   </style>
+
+  <style>
+    #inapp-gate { position:fixed; inset:0; z-index:9999; display:none; align-items:center; justify-content:center; padding:24px; background:#fff5f7; text-align:center; }
+    #inapp-gate.active { display:flex; }
+    .gate-inner { max-width:390px; padding:30px 24px; background:white; border:1px solid #f3d3dd; border-radius:24px; box-shadow:0 20px 60px #7f435122; }
+    .gate-inner h2 { font:500 1.8rem Georgia,serif; margin:0 0 12px; }
+    .gate-inner p { line-height:1.55; color:#745968; }
+    .gate-inner button, #confirm-button { background:#c94a79; color:white; border:0; padding:13px 18px; border-radius:12px; font-weight:700; cursor:pointer; }
+    .verification-form { display:grid; gap:15px; }
+    .verification-form label { font-size:.92rem; line-height:1.5; }
+    .verification-form .cf-turnstile { min-height:65px; }
+    #error-message { color:#a72f48; min-height:1.2em; font-size:.85rem; }
+    #confirm-button:disabled { opacity:.55; cursor:wait; }
+    .close-x { float:right; border:0; background:transparent; font-size:1.4rem; cursor:pointer; }
+  </style>
+  <script>
+    // Hide the profile before it paints in recognized Instagram/Facebook webviews.
+    if (/Instagram|FBAN|FBAV/i.test(navigator.userAgent))
+      document.documentElement.classList.add('inside-inapp');
+  </script>
+  <style>.inside-inapp .shell { display:none; }.inside-inapp #inapp-gate { display:flex; }</style>
 </head>
 <body>
   <main class="shell">
@@ -115,9 +136,33 @@
     </footer>
   </main>
 
+
+  <div id="inapp-gate" role="region" aria-label="Open in your browser">
+    <section class="gate-inner">
+      <h2>Open in Safari or Chrome ♡</h2>
+      <p>To continue, open this page outside Instagram. Use the menu (•••) and choose <strong>Open in external browser</strong>.</p>
+      <button id="copy-browser-link" type="button">Copy page address</button>
+      <p id="copy-status" aria-live="polite"></p>
+    </section>
+  </div>
+  <dialog id="verification-dialog" aria-labelledby="verification-title">
+    <button type="button" class="close-x" id="close-verification" aria-label="Close">×</button>
+    <h2 id="verification-title">Before you continue ♡</h2>
+    <p>This link leads to an age-restricted destination. Please confirm your age and complete the security check.</p>
+    <form id="age-form" class="verification-form">
+      <label><input type="checkbox" id="age-confirmed" required> I confirm that I am at least 18 years old.</label>
+      <div class="cf-turnstile" data-sitekey="0x4AAAAAAGaiPHUPbcB1hOWj"></div>
+      <p id="error-message" role="alert"></p>
+      <button id="confirm-button" type="submit">Confirm and Continue</button>
+    </form>
+  </dialog>
+
   <dialog id="privacy"><h2>Privacy</h2><p>This page does not require an account and does not intentionally collect personal information. External links lead to third-party services with their own privacy policies.</p><p></p><button class="close" type="button">Close</button></dialog>
   <dialog id="terms"><h2>Terms</h2><p>Links are provided for convenience. Please follow the applicable rules of each linked platform. All third-party names and marks belong to their respective owners.</p><p></p><button class="close" type="button">Close</button></dialog>
 
-  <script src="./js/script.js"></script>
+  <script defer src="/js/browser-gate.js"></script>
+  <script defer src="/js/main.js"></script>
+  <script defer src="/js/verification.js"></script>
+  <script async defer src="https://challenges.cloudflare.com/turnstile/v0/api.js"></script>
 </body>
 </html>
