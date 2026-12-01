@@ -140,8 +140,9 @@
   <div id="inapp-gate" role="region" aria-label="Open in your browser">
     <section class="gate-inner">
       <h2>Open in Safari or Chrome ♡</h2>
-      <p>To continue, open this page outside Instagram. Use the menu (•••) and choose <strong>Open in external browser</strong>.</p>
-      <button id="copy-browser-link" type="button">Copy page address</button>
+      <p>To continue, open this page in your phone’s regular browser.</p>
+      <button id="open-external-browser" type="button">Open in external browser ↗</button>
+      <p class="external-help">If the button doesn’t work, tap Instagram’s (•••) menu and select <strong>Open in external browser</strong>.</p>
       <p id="copy-status" aria-live="polite"></p>
     </section>
   </div>
@@ -151,7 +152,7 @@
     <p>This link leads to an age-restricted destination. Please confirm your age and complete the security check.</p>
     <form id="age-form" class="verification-form">
       <label><input type="checkbox" id="age-confirmed" required> I confirm that I am at least 18 years old.</label>
-      <div class="cf-turnstile" data-sitekey="0x4AAAAAAGaiPHUPbcB1hOWj"></div>
+      <div class="cf-turnstile" data-sitekey="REPLACE_WITH_YOUR_PUBLIC_TURNSTILE_SITE_KEY"></div>
       <p id="error-message" role="alert"></p>
       <button id="confirm-button" type="submit">Confirm and Continue</button>
     </form>
