@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#161216">
+  <title>My Links</title>
+  <style>
+    :root { --ink:#fff; --shadow:0 7px 25px rgba(0,0,0,.25); }
+    * {box-sizing:border-box}
+    html {min-height:100%;background:#241e24}
+    body {margin:0; min-height:100vh;min-height:100dvh; color:var(--ink);font-family:Arial,Helvetica,sans-serif;background:#2f2730;}
+    .background {position:fixed;inset:0;z-index:-2;background:linear-gradient(145deg,#a17e91,#443642 45%,#17151b);background-size:cover;background-position:center;filter:blur(9px);transform:scale(1.055)}
+    .shade {position:fixed;inset:0;z-index:-1;background:rgba(10,9,12,.40)}
+    .page {width:min(100%,470px);margin:0 auto;padding:0 18px 42px;text-align:center}
+    .cover {position:relative;width:100%; height:340px; max-height:47vh;overflow:hidden;background:linear-gradient(145deg,#b59ba9,#5e4a5a 56%,#2d242e);}
+    .cover img {display:block;width:100%;height:100%;object-fit:cover;object-position:center 27%}
+    .cover:after {content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.37));pointer-events:none}
+    .identity {padding:18px 0 22px}
+    h1 {font-size:31px;line-height:1.18;letter-spacing:-.7px;margin:0;font-weight:750;text-shadow:0 2px 10px rgba(0,0,0,.3)}
+    .handle {font-size:15px;margin:7px 0 0;color:rgba(255,255,255,.9)}
+    .bio {font-size:17px;line-height:1.45;font-weight:600;margin:16px auto 0;max-width:390px}
+    .links {display:grid;gap:14px}
+    .link {display:flex;align-items:center;justify-content:center;position:relative;isolation:isolate;min-height:100px;padding:18px 20px;overflow:hidden;border-radius:13px;background:#6e5767;box-shadow:var(--shadow);text-decoration:none;color:white;transition:transform .18s ease,filter .18s ease;border:1px solid rgba(255,255,255,.22)}
+    .link:before {content:"";position:absolute;inset:0;z-index:-2;background-image:var(--image,linear-gradient(115deg,#a97991,#5b465c));background-position:center;background-size:cover}
+    .link:after {content:"";position:absolute;inset:0;z-index:-1;background:rgba(0,0,0,.32)}
+    .link:hover {transform:translateY(-2px);filter:brightness(1.09)}
+    .link:focus-visible {outline:3px solid white;outline-offset:3px}
+    .link-label {font-size:22px;font-weight:700;text-shadow:0 2px 12px rgba(0,0,0,.75)}
+    .link-icon {width:32px;height:32px;object-fit:contain;margin-right:12px;display:none}
+    .link.has-icon .link-icon {display:block}
+    .link[aria-disabled="true"]{cursor:default}
+    .foot {margin-top:25px;font-size:11px;color:rgba(255,255,255,.7)}
+    @media (min-width:650px){.page{padding-top:24px}.cover{border-radius:15px;height:375px;max-height:none}.identity{padding-top:20px}.links{gap:16px}}
+    @media (max-width:420px){.page{padding:0 12px 32px}.cover{height:310px;max-height:43vh}.link{min-height:91px}}
+    @media(prefers-reduced-motion:reduce){.link{transition:none}}
+  </style>
+</head>
+<body>
+  <div class="background" id="background"></div><div class="shade"></div>
+  <main class="page">
+    <div class="cover" id="cover"><img id="coverImage" alt="Cover photo" hidden></div>
+    <section class="identity">
+      <h1 id="name"></h1>
+      <p class="handle" id="username"></p>
+      <p class="bio" id="bio"></p>
+    </section>
+    <nav class="links" id="links" aria-label="Links"></nav>
+    <div class="foot" id="footer"></div>
+  </main>
+  <script>
+    // ============================================================
+    // EDIT THIS SECTION: text, images and destination URLs.
+    // Save images in the same folder as this HTML file.
+    // ============================================================
+    const SITE = {
+      title: "My Links",
+      name: "Barbelllina",
+      username: "@Barbelllina",
+      bio: "More of me ♡",
+      backgroundImage: "", // e.g. "background.jpg" (full page)
+      coverImage: "",      // e.g. "cover.jpg" (large top photo)
+      footer: "",         // optional footer text
+      links: [
+        {
+          label: "My Links",
+          url: "https://hoo.be/barbellinaa", // replace
+          backgroundImage: "", // e.g. "creator-banner.jpg"
+          iconImage: "" // optional small icon (leave blank for no icon)
+        }
+      ]
+    };
+    // ============================================================
+    const el=id=>document.getElementById(id);
+    const imageUrl=s=>`url(${JSON.stringify(s)})`;
+    document.title=SITE.title || SITE.name;
+    el('name').textContent=SITE.name;
+    el('username').textContent=SITE.username;
+    el('bio').textContent=SITE.bio;
+    el('footer').textContent=SITE.footer;
+    if(SITE.backgroundImage)el('background').style.backgroundImage=imageUrl(SITE.backgroundImage);
+    if(SITE.coverImage){const img=el('coverImage');img.onload=()=>img.hidden=false;img.src=SITE.coverImage;}
+    SITE.links.forEach(item=>{
+      const a=document.createElement('a');a.className='link';
+      if(item.url){a.href=item.url;a.target='_blank';a.rel='noopener noreferrer';}
+      else{a.setAttribute('aria-disabled','true');}
+      if(item.backgroundImage)a.style.setProperty('--image',imageUrl(item.backgroundImage));
+      if(item.iconImage){const icon=document.createElement('img');icon.className='link-icon';icon.alt='';icon.onload=()=>a.classList.add('has-icon');icon.src=item.iconImage;a.append(icon)}
+      const title=document.createElement('span');title.className='link-label';title.textContent=item.label;a.append(title);el('links').append(a);
+    });
+  </script>
+</body>
+</html>
